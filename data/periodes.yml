@@ -1,0 +1,27 @@
+# Quelle grille d'horaires.yml s'applique a quelle plage de dates.
+#
+# Bascules calees sur le calendrier scolaire ZONE B officiel (academie de Nantes) :
+#   https://fr.ftp.opendatasoft.com/openscol/fr-en-calendrier-scolaire/Zone-B.ics
+# Convention : le dernier jour de vacances = veille du jour de reprise.
+#
+# Les horaires sont ceux de la brochure saison 2025-2026, PROJETES sur l'annee
+# scolaire 2026-2027 (ils bougent peu d'une annee sur l'autre). A rafraichir
+# quand la piscine publie la brochure de la saison suivante.
+#
+# Grille par defaut hors des plages listees : scolaire.
+
+horizon:
+  debut: "2026-07-15"   # aujourd'hui ; l'ete 2026 a deja commence
+  fin:   "2027-07-02"   # veille des grandes vacances 2027
+
+periodes:
+  - { du: "2026-07-15", au: "2026-08-31", grille: grandes_vacances }   # ete 2026
+  - { du: "2026-09-01", au: "2026-10-16", grille: scolaire }
+  - { du: "2026-10-17", au: "2026-11-01", grille: petites_vacances }   # Toussaint
+  - { du: "2026-11-02", au: "2026-12-18", grille: scolaire }
+  - { du: "2026-12-19", au: "2027-01-03", grille: petites_vacances }   # Noel (piscine fermee, cf exceptions)
+  - { du: "2027-01-04", au: "2027-02-19", grille: scolaire }
+  - { du: "2027-02-20", au: "2027-03-07", grille: petites_vacances }   # Hiver
+  - { du: "2027-03-08", au: "2027-04-16", grille: scolaire }
+  - { du: "2027-04-17", au: "2027-05-02", grille: petites_vacances }   # Printemps
+  - { du: "2027-05-03", au: "2027-07-02", grille: scolaire }

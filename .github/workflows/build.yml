@@ -1,0 +1,40 @@
+name: Regenerate ICS
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/**"
+      - "scripts/generate.py"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Regenerate calendar
+        run: python scripts/generate.py
+
+      - name: Commit if changed
+        run: |
+          if ! git diff --quiet piscine-blain.ics; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add piscine-blain.ics
+            git commit -m "chore: regenerate piscine-blain.ics"
+            git push
+          else
+            echo "ICS deja a jour, rien a committer."
+          fi

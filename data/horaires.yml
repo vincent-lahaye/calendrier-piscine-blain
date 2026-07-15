@@ -1,0 +1,46 @@
+# Horaires du BASSIN SPORTIF — Centre Aquatique Canal Forêt, Blain (44130).
+#
+# Source officielle unique :
+#   https://www.pays-de-blain.com/decouvrir-et-se-divertir/centre-aquatique/horaires/
+#
+# Les heures de FIN sont les heures d'EVACUATION des bassins (derniere minute
+# ou l'on peut nager). La caisse ferme 30 min avant, l'equipement 15 min apres.
+# Chaque jour = liste de creneaux [debut, fin] au format "HH:MM". Liste vide = ferme.
+
+grilles:
+
+  # Grille appliquee en periode scolaire.
+  scolaire:
+    lundi:    [["11:45", "13:15"], ["18:45", "19:45"]]
+    mardi:    [["11:45", "13:15"], ["16:30", "19:45"]]
+    mercredi: [["16:30", "19:45"]]
+    jeudi:    [["11:45", "13:15"], ["16:30", "19:45"]]
+    vendredi: [["11:45", "13:15"], ["16:30", "19:45"]]
+    samedi:   [["14:30", "17:30"]]
+    dimanche: []
+
+  # Grille appliquee pendant les PETITES vacances scolaires (zone B).
+  petites_vacances:
+    lundi:    [["11:30", "13:15"], ["14:30", "18:45"]]
+    mardi:    [["11:30", "13:15"], ["14:30", "18:45"]]
+    mercredi: [["11:30", "13:15"], ["14:30", "18:45"]]
+    jeudi:    [["11:30", "13:15"], ["14:30", "18:45"]]
+    vendredi: [["11:30", "13:15"], ["14:30", "18:45"]]
+    samedi:   [["10:00", "13:15"], ["14:30", "17:30"]]
+    dimanche: []
+
+  # Grille appliquee pendant les GRANDES vacances (ete).
+  #
+  # /!\ NON CONFIRME comme grille distincte. Au 07/2026, le site officiel affiche
+  #     pour l'ete EXACTEMENT la meme grille que les petites vacances. Elle est donc
+  #     pre-remplie a l'identique ci-dessous. Si tu confirmes par telephone
+  #     (02 28 05 39 01) une vraie grille ete (dimanche ouvert, amplitude elargie...),
+  #     modifie uniquement ce bloc puis relance scripts/generate.py.
+  grandes_vacances:
+    lundi:    [["11:30", "13:15"], ["14:30", "18:45"]]
+    mardi:    [["11:30", "13:15"], ["14:30", "18:45"]]
+    mercredi: [["11:30", "13:15"], ["14:30", "18:45"]]
+    jeudi:    [["11:30", "13:15"], ["14:30", "18:45"]]
+    vendredi: [["11:30", "13:15"], ["14:30", "18:45"]]
+    samedi:   [["10:00", "13:15"], ["14:30", "17:30"]]
+    dimanche: []

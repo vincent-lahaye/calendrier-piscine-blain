@@ -1,0 +1,24 @@
+# Jours et plages ou la piscine est FERMEE : aucun creneau n'est genere ces jours-la.
+# Source des fermetures exceptionnelles : page officielle Pays de Blain.
+
+# La piscine ferme TOUS les jours feries. On les liste meme quand ils tombent
+# un dimanche (deja ferme) : ca ne change rien et ca documente.
+jours_feries:
+  - "2026-07-14"   # Fete nationale
+  - "2026-08-15"   # Assomption
+  - "2026-11-01"   # Toussaint
+  - "2026-11-11"   # Armistice
+  - "2027-01-01"   # Jour de l'an
+  - "2027-05-01"   # Fete du travail
+  - "2027-05-06"   # Ascension
+  - "2027-05-08"   # Victoire 1945
+  - "2027-05-17"   # Lundi de Pentecote
+
+# Fermetures exceptionnelles (plages inclusives).
+fermetures:
+  - { du: "2026-08-24", au: "2026-08-24", motif: "Fermeture exceptionnelle" }
+  - { du: "2026-08-31", au: "2026-09-06", motif: "Fermeture technique fin d'ete" }
+  - { du: "2026-12-21", au: "2027-01-03", motif: "Fermeture fin d'annee" }
+  # Pont de l'Ascension 2027 : deduit du schema 2026 (piscine fermee le pont).
+  # A confirmer aupres de la piscine.
+  - { du: "2027-05-07", au: "2027-05-07", motif: "Pont de l'Ascension (a confirmer)" }
