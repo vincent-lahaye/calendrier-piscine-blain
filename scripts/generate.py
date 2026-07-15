@@ -25,7 +25,7 @@ OUTPUT = ROOT / "piscine-blain.ics"
 # regenerer sans changer les donnees ne modifie pas le fichier -> diffs propres.
 BUILD_STAMP = "20260715T000000Z"
 
-CAL_NAME = "Piscine Blain — Bassin sportif"
+CAL_NAME = "Piscine de Blain (bassin sportif)"
 LOCATION = "Centre Aquatique Canal Foret, 10 bd de Bretagne, 44130 Blain"
 PRODID = "-//calendrier-piscine-blain//Bassin sportif//FR"
 
@@ -136,7 +136,7 @@ def make_event(day: date, start: str, end: str, grille: str) -> list[str]:
         f"DTSTAMP:{BUILD_STAMP}",
         f"DTSTART;TZID=Europe/Paris:{ymd}T{sh}{sm}00",
         f"DTEND;TZID=Europe/Paris:{ymd}T{eh}{em}00",
-        f"SUMMARY:{esc('Piscine Blain — bassin sportif')}",
+        f"SUMMARY:{esc('Piscine de Blain (bassin sportif)')}",
         f"DESCRIPTION:{esc(desc)}",
         f"LOCATION:{esc(LOCATION)}",
         "TRANSP:TRANSPARENT",
